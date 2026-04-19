@@ -1,0 +1,64 @@
+You are an expert DevOps engineer. I need you to set up a complete Ubuntu development environment with Docker support in GitHub Codespaces. Follow these steps precisely:
+
+Step 1: Create DevContainer Configuration
+Create a .devcontainer/devcontainer.json file with the following specifications:
+
+Base image: Ubuntu 22.04 LTS
+Enable Docker-in-Docker feature from ghcr.io/devcontainers/features/docker-in-docker:2
+Install essential development tools: git, curl, wget, vim, nano, build-essential
+Set up proper user permissions for Docker access
+Configure port forwarding if needed
+Add any useful VS Code extensions for container development
+Step 2: Environment Verification
+After container rebuild, verify the environment:
+
+Check Ubuntu version: lsb_release -a
+Verify Docker installation: docker --version
+Check Docker daemon status: docker ps
+Verify Docker Compose: docker-compose --version
+Test user permissions: docker run hello-world
+Step 3: Docker Container Setup
+Set up and test Ubuntu containers:
+
+Pull latest Ubuntu image: docker pull ubuntu:latest
+Run interactive Ubuntu container: docker run -it --name test-ubuntu ubuntu:latest /bin/bash
+Inside the container, verify: cat /etc/os-release
+Test package manager: apt update && apt install -y curl
+Exit and verify container exists: docker ps -a
+Step 4: Create Docker Compose Example (Optional)
+Create a docker-compose.yml file with:
+
+Ubuntu service with persistent volume
+Network configuration
+Environment variables setup
+Example of multi-container setup if applicable
+Step 5: Documentation
+Create a README.md documenting:
+
+How to rebuild the devcontainer
+Common Docker commands for this setup
+How to access running containers
+Troubleshooting tips
+Resource limitations in Codespaces
+Requirements:
+All configurations must be production-ready
+Include error handling and validation at each step
+Provide clear output messages for each completed step
+If any step fails, explain why and suggest fixes
+Optimize for Codespaces resource constraints (2-4 cores, 8GB RAM typical)
+Expected Output:
+Confirm each step completion with:
+
+✅ Step completed successfully
+
+❌ Step failed with reason
+
+⚠️ Step completed with warnings
+
+After all steps, provide a summary of:
+
+What was configured
+How to use the environment
+Any limitations or considerations
+Next steps for development
+Execute this setup now and report progress for each step.
